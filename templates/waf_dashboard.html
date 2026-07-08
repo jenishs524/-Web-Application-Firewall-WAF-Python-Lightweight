@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>WAF Dashboard</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #0b0e14; color: #e0e0e0; padding:20px; }
+        .container { max-width:1200px; margin:auto; }
+        h1 { color:#f9e2af; border-bottom:2px solid #4a90e2; padding-bottom:10px; }
+        .stats { display:flex; gap:20px; margin:20px 0; }
+        .card { background:#1e2430; padding:15px 20px; border-radius:8px; flex:1; text-align:center; }
+        .card .number { font-size:2.5em; font-weight:bold; color:#f9e2af; }
+        .blocked-item { background:#1e2430; margin:8px 0; padding:10px; border-left:4px solid #f38ba8; border-radius:4px; }
+        .timestamp { color:#89b4fa; font-size:0.9em; }
+        .category { color:#f38ba8; font-weight:bold; }
+        .url { color:#a6e3a1; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🛡️ WAF Dashboard</h1>
+        <div class="stats">
+            <div class="card"><div class="number" id="total-blocked">0</div>Total Blocked</div>
+        </div>
+        <div id="blocked-list"></div>
+    </div>
+
+    <script>
+        function fetchStats() {
+            fetch('/api/stats')
+                .then(r => r.json())
+                .then(data => {
+                    document.getElementById('total-blocked').textContent = data.total_blocked;
+                    const list = document.getElementById('blocked-list');
+                    list.innerHTML = '';
+                    data.recent.forEach(item => {
+                        const div = document.createElement('div');
+                        div.className = 'blocked-item';
+                        div.innerHTML = `
+                            <div><span class="timestamp">${item.timestamp}</span>
+                            <span class="category">[${item.category}]</span>
+                            <span class="url">${item.method} ${item.url}</span>
+                            <span style="float:right;">${item.client_ip}</span></div>
+                            <div style="font-size:0.8em; color:#888;">${JSON.stringify(item.headers)}</div>
+                        `;
+                        list.appendChild(div);
+                    });
+                });
+        }
+        fetchStats();
+        setInterval(fetchStats, 3000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "sql_injection": [
+    "(?i)(select|insert|update|delete|drop|union|--|;|'\\s*or\\s*'|'\\s*and\\s*')",
+    "(?i)(\\bOR\\b.*\\bOR\\b|\\bAND\\b.*\\bAND\\b)",
+    "(?i)(\\bUNION\\b.*\\bSELECT\\b)"
+  ],
+  "xss": [
+    "(?i)<script.*?>",
+    "(?i)javascript:",
+    "(?i)onerror\\s*=",
+    "(?i)onload\\s*=",
+    "(?i)eval\\s*\\("
+  ],
+  "path_traversal": [
+    "\\.\\./",
+    "\\.\\.\\\\",
+    "\\/etc\\/passwd",
+    "\\/windows\\/win.ini"
+  ],
+  "command_injection": [
+    "(?i)(\\||;|&|\\$\\()\\s*(whoami|id|cat|echo|ls|dir|netstat|ping|curl|wget)"
+  ],
+  "user_agent": [
+    "(?i)(sqlmap|nmap|nikto|w3af|burpsuite|zap|dirb|gobuster|ffuf|wfuzz)"
+  ]
+}
+
